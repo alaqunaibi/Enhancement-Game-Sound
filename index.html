@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قرية الأزرق – العب واحفظ جدول الضرب</title>
+<style>
+:root{--bg1:#bfeaff;--bg2:#d8f7c8;--card:#fff;--ink:#16325c;--ink2:#41608f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1c3b66;--bg2:#27502f;--card:#243b5e;--ink:#fff;--ink2:#cfe0ff}}
+:root[data-theme="dark"]{--bg1:#1c3b66;--bg2:#27502f;--card:#243b5e;--ink:#fff;--ink2:#cfe0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:var(--ink);background:linear-gradient(var(--bg1),var(--bg2));min-height:100vh}
+#app{max-width:980px;margin:auto;padding:14px}
+h1{text-align:center;font-size:clamp(24px,5vw,40px);margin:6px 0}
+.sub{text-align:center;color:var(--ink2);margin:0 0 12px}
+.panel{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 6px 0 #0002;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.row b{min-width:84px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:10px 16px;background:#ffd23f;color:#5a3a00;font-weight:700;box-shadow:0 4px 0 #c99a00}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #c99a00}
+button.on{background:#ff6b9a;color:#fff;box-shadow:0 4px 0 #c23a68}
+input[type=text],input[type=number]{font:inherit;padding:8px;border-radius:12px;border:2px solid #7bb8ff;width:120px;text-align:center}
+.houses{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.house{position:relative;text-align:center;padding-top:34px;cursor:pointer;transition:transform .2s}
+.house:hover{transform:scale(1.07) rotate(-2deg)}
+.roof{position:absolute;top:0;left:-4px;right:-4px;height:52px;clip-path:polygon(50% 0,100% 100%,0 100%);z-index:1}
+.wall{background:#fff3d6;border:4px solid #e8b96a;border-radius:0 0 18px 18px;padding:40px 6px 8px;position:relative}
+.wall .num{font-size:26px;font-weight:900;color:#c2410c}
+.wall .nm{font-size:13px;color:#7a4b12}
+.wall svg{width:70px;height:84px}
+.win{position:absolute;top:6px;right:8px;width:20px;height:20px;border-radius:50%;background:#8ee0ff;border:3px solid #e8b96a}
+.stage{position:relative;height:300px;background:linear-gradient(#9fe1ff 60%,#7ed957 60%);border-radius:22px;overflow:hidden;margin-bottom:10px}
+.actor{position:absolute;left:50%;bottom:10px;width:150px;height:180px;margin-left:-75px}
+.actor svg{width:100%;height:100%}
+.elder{position:absolute;bottom:10px;left:-170px;width:150px;height:180px;transition:left .5s}
+.elder.in{left:8%}
+.stick{position:absolute;right:-30px;top:60px;width:12px;height:110px;background:#8b5a2b;border-radius:6px;transform-origin:50% 0;transform:rotate(30deg)}
+.elder.in .stick{animation:hit .5s .5s 3}
+@keyframes hit{0%,100%{transform:rotate(30deg)}50%{transform:rotate(-70deg)}}
+.tear{position:absolute;top:60px;width:12px;height:18px;background:#4cc3ff;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:0}
+.bad .tear{animation:tear 1.2s .5s infinite}
+@keyframes tear{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),90px)}}
+.star{position:absolute;font-size:28px;animation:pop 1.6s infinite}
+@keyframes pop{0%{transform:scale(0);opacity:1}100%{transform:scale(1.6) translateY(-40px);opacity:0}}
+.st0{animation:s0 1.8s}.st1{animation:s1 1.8s}.st2{animation:s2 1.8s}.st3{animation:s3 1.8s}.st4{animation:s4 1.8s}.st5{animation:s5 1.8s}.st6{animation:s6 1.8s}.st7{animation:s7 1.8s}
+@keyframes s0{0%,100%{transform:none}50%{transform:rotate(360deg) translateY(-60px)}}
+@keyframes s1{0%,100%{transform:none}25%{transform:translateY(-90px) scaleY(1.2)}50%{transform:translateY(0) scaleY(.7)}75%{transform:translateY(-90px)}}
+@keyframes s2{0%{transform:translateX(0) rotate(0)}50%{transform:translateX(140px) rotate(360deg)}100%{transform:translateX(0) rotate(720deg)}}
+@keyframes s3{0%,100%{transform:rotate(0)}20%{transform:rotate(-25deg)}40%{transform:rotate(25deg)}60%{transform:rotate(-25deg)}80%{transform:rotate(25deg)}}
+@keyframes s4{0%,100%{transform:none}50%{transform:rotateY(180deg) translateY(-50px)}}
+@keyframes s5{0%,100%{transform:none}30%{transform:scale(1.5)}60%{transform:scale(.6) rotate(20deg)}}
+@keyframes s6{0%{transform:translateX(0)}25%{transform:translateX(-120px) rotate(-360deg)}75%{transform:translateX(120px) rotate(360deg)}100%{transform:translateX(0)}}
+@keyframes s7{0%,100%{transform:none}50%{transform:rotate(180deg) translateY(-30px)}}
+.bonk{animation:bonk .5s .5s 3}
+@keyframes bonk{50%{transform:scale(1.15,.7)}}
+.q{background:var(--card);border-radius:22px;padding:14px;text-align:center}
+.q .big{font-size:clamp(36px,9vw,64px);font-weight:900;direction:ltr;color:#e11d74}
+.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.choices button{font-size:28px;min-width:90px;background:#6ee7a8;color:#064e3b;box-shadow:0 4px 0 #2bb673}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:8px;font-weight:700}
+.pl{padding:4px 12px;border-radius:14px;background:#fff8;border:3px solid transparent}
+.pl.me{border-color:#ff6b9a;background:#fff}
+.msg{font-size:26px;font-weight:900;min-height:38px}
+.soroban{display:inline-block;margin:6px;background:#fff;border-radius:12px}
+.soroban svg{width:auto;height:120px}
+.end{text-align:center}
+.end svg{width:140px;height:170px}
+</style>
+</head>
+<body>
+<div id="app">
+<h1>🍄 قرية الأزرق: العب واحفظ جدول الضرب 🍄</h1>
+
+<div v-if="screen==='home'">
+ <p class="sub">اختر المستوى وعدد اللاعبين ثم ادخل بيت الجدول الذي تريد حفظه!</p>
+ <div class="panel">
+  <div class="row"><b>المستوى:</b>
+   <button :class="{on:level==='easy'}" @click="level='easy'">🌱 مبتدئ</button>
+   <button :class="{on:level==='mid'}" @click="level='mid'">🌟 متوسط</button>
+   <button :class="{on:level==='pro'}" @click="level='pro'">🏆 محترف</button></div>
+  <div class="row"><b>اللاعبون:</b>
+   <button v-for="k in 4" :key="k" :class="{on:np===k}" @click="np=k">{{k===1?'وحدي':k+' لاعبين'}}</button></div>
+  <div class="row" v-if="np>1"><b>الأسماء:</b><input type="text" v-for="k in np" :key="k" v-model="names[k-1]"></div>
+  <div class="row"><b>العداد:</b><button :class="{on:abacus}" @click="abacus=!abacus">🧮 الإجابة بعداد السوربان {{abacus?'مفعّل':'متوقف'}}</button> <button :class="{on:practice}" @click="practice=!practice">👀 وضع التدريب (يعرض الناتج أولاً) {{practice?'مفعّل':'متوقف'}}</button></div>
+ </div>
+ <div class="houses">
+  <div class="house" v-for="t in tables" :key="t" @click="start(t)">
+   <div class="roof" :style="{background:CH[t-1][1]}"></div>
+   <div class="wall"><span class="win"></span><div class="num">×{{t}}</div><div v-html="svg(t-1)"></div><div class="nm">{{CH[t-1][0]}}</div></div>
+  </div>
+ </div>
+</div>
+
+<div v-show="screen==='game'">
+ <div class="bar"><span>جدول {{t}} · {{lvName}}</span><span>السؤال {{n+1}} / {{total}}</span><button @click="mute=!mute">{{mute?'🔇':'🔊'}}</button> <button @click="leave()">🏠 القرية</button></div>
+ <div class="bar"><span class="pl" v-for="(p,i) in np" :key="i" :class="{me:i===cur}">{{names[i]}}: {{scores[i]}} ⭐</span></div>
+ <div id="pix" style="margin-bottom:10px"></div><div class="stage" style="display:none">
+  <div class="elder" :class="{in:fb==='bad'}"><div v-html="svg(18,{elder:1})"></div><div class="stick"></div></div>
+  <div class="actor" :class="[fb==='ok'?'st'+(t-1)%8:'',fb==='bad'?'bonk':'']" :key="n">
+   <div v-html="svg(t-1,{m:fb})"></div>
+   <template v-if="fb==='bad'"><i class="tear" style="left:42px;--dx:-70px"></i><i class="tear" style="left:96px;--dx:80px"></i><i class="tear" style="left:60px;--dx:-30px"></i><i class="tear" style="left:80px;--dx:40px"></i></template>
+  </div>
+  <template v-if="fb==='ok'"><span class="star" style="left:20%;top:20%">⭐</span><span class="star" style="left:75%;top:25%">🎉</span><span class="star" style="left:60%;top:8%">✨</span></template>
+ </div>
+ <div class="q">
+  <div v-if="np>1">دور <b>{{names[cur]}}</b></div>
+  <div class="big">{{q.a}} × {{q.b}} = ؟</div>
+  <div class="msg">{{msg}}</div>
+  <div v-if="!fb&&!demo" class="msg">⏱️ {{left}}</div>
+  <div class="choices" v-if="!abacus&&level!=='pro'"><button v-for="c in q.choices" :key="c" :disabled="!!fb" @click="answer(c)">{{c}}</button></div>
+  <div class="row" style="justify-content:center" v-else-if="!abacus"><input type="number" v-model="inp" @keyup.enter="answer(+inp)" :disabled="!!fb" placeholder="الجواب"><button :disabled="!!fb" @click="answer(+inp)">تم ✔</button></div>
+  <div v-if="abacus"><div class="msg">{{demo?'👀 شاهد الناتج على العداد جيداً... ثم قلّده!':'🧮 القيمة على العداد: '+abValue}}</div><button :disabled="!!fb||demo" @click="answer(abValue)">تم ✔</button> <button :disabled="!!fb||demo" @click="clearAb()">↺ مسح العداد</button> <button v-if="practice" :disabled="!!fb||demo" @click="replay()">👀 أعد العرض</button>
+   </div>
+ </div>
+</div>
+
+<div v-if="screen==='end'" class="panel end">
+ <h2>🎊 انتهت اللعبة! 🎊</h2>
+ <div v-html="svg(t-1,{m:'ok'})"></div>
+ <p v-for="(p,i) in np" :key="i">{{names[i]}}: <b>{{scores[i]}}</b> ⭐ <span v-if="np>1&&scores[i]===Math.max(...scores)">👑 الفائز</span></p>
+ <button @click="start(t)">🔁 العب مرة أخرى</button> <button @click="screen='home'">🏠 اختر جدولاً آخر</button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+<script>
+// شخصيات أصلية: [الاسم، لون القبعة، الإكسسوار، لون القميص]
+const CH=[["بلبول","#e53935","beard","#fff"],["زيزو","#fb8c00","glasses","#ffe082"],["فرفور","#fdd835","bow","#fff"],["قمقم","#43a047","flower","#c8e6c9"],["نونو","#00acc1","star","#fff"],["دودو","#8e24aa","mustache","#fff"],["بوبو","#d81b60","scarf","#fff"],["كوكو","#6d4c41","band","#ffe0b2"],["لولو","#3949ab","bag","#fff"],["توتو","#f4511e","cheeks","#fff"],["ميمو","#00897b","glasses","#b2dfdb"],["سوسو","#c0ca33","bow","#fff"],["جوجو","#7cb342","flower","#fff"],["زوزو","#5e35b1","star","#fff"],["رورو","#ec407a","scarf","#fff"],["فوفو","#039be5","mustache","#fff"],["تيتو","#ff7043","band","#fff"],["هيهو","#26a69a","bag","#fff"],["كيكو","#b71c1c","beard","#fff"]];
+const ACC={
+beard:'<path d="M32 62Q50 100 68 62Q50 72 32 62Z" fill="#fff"/>',
+glasses:'<g fill="none" stroke="#333" stroke-width="2.5"><circle cx="41" cy="50" r="8"/><circle cx="59" cy="50" r="8"/><path d="M49 50h2"/></g>',
+bow:'<path d="M50 80l-12-7v14zM50 80l12-7v14z" fill="#e91e63"/>',
+flower:'<g transform="translate(70 30)"><circle r="3" fill="#ffeb3b"/><g fill="#ff80ab"><circle cx="0" cy="-6" r="3.5"/><circle cx="6" cy="0" r="3.5"/><circle cx="0" cy="6" r="3.5"/><circle cx="-6" cy="0" r="3.5"/></g></g>',
+star:'<text x="44" y="100" font-size="18">⭐</text>',
+mustache:'<path d="M36 66Q43 58 50 64Q57 58 64 66Q57 70 50 66Q43 70 36 66Z" fill="#333"/>',
+scarf:'<rect x="34" y="73" width="32" height="8" rx="4" fill="#ff5252"/><rect x="58" y="76" width="7" height="18" rx="3" fill="#ff5252"/>',
+band:'<rect x="25" y="38" width="50" height="6" rx="3" fill="#ffeb3b"/>',
+bag:'<path d="M32 74L68 100" stroke="#8d6e63" stroke-width="4"/><rect x="60" y="92" width="16" height="14" rx="3" fill="#a1887f"/>',
+cheeks:'<circle cx="35" cy="62" r="5" fill="#ff8a80" opacity=".7"/><circle cx="65" cy="62" r="5" fill="#ff8a80" opacity=".7"/>'};
+function svg(i,o={}){const c=CH[i],e=o.elder,hat=e?'#e53935':c[1],acc=e?ACC.beard+ACC.glasses:ACC[c[2]];
+ const m=o.m==='ok'?'<path d="M40 62Q50 76 60 62Z" fill="#7a1f1f"/>':o.m==='bad'?'<path d="M42 68Q50 58 58 68" fill="none" stroke="#7a1f1f" stroke-width="3"/>':'<path d="M41 62Q50 70 59 62" fill="none" stroke="#7a1f1f" stroke-width="3"/>';
+ const eye=o.m==='bad'?'<path d="M36 46l10 4M64 46l-10 4" stroke="#222" stroke-width="3"/>':'<circle cx="41" cy="48" r="5" fill="#fff"/><circle cx="59" cy="48" r="5" fill="#fff"/><circle cx="42" cy="49" r="2.5" fill="#222"/><circle cx="58" cy="49" r="2.5" fill="#222"/>';
+ return `<svg viewBox="0 0 100 125"><ellipse cx="50" cy="120" rx="26" ry="4" fill="#0003"/><rect x="33" y="72" width="34" height="44" rx="16" fill="${e?'#fff':c[3]}"/><circle cx="26" cy="90" r="7" fill="#3fa4f5"/><circle cx="74" cy="90" r="7" fill="#3fa4f5"/><ellipse cx="40" cy="116" rx="9" ry="5" fill="#3fa4f5"/><ellipse cx="60" cy="116" rx="9" ry="5" fill="#3fa4f5"/><circle cx="50" cy="52" r="26" fill="#3fa4f5"/><circle cx="24" cy="54" r="5" fill="#3fa4f5"/><circle cx="76" cy="54" r="5" fill="#3fa4f5"/><path d="M24 44Q50-12 76 44Q50 34 24 44Z" fill="${hat}"/><path d="M60 8Q80 6 78 22" fill="none" stroke="${hat}" stroke-width="9" stroke-linecap="round"/>${eye}<circle cx="50" cy="55" r="3" fill="#1f86dc"/>${m}${acc}</svg>`;}
+function soroban(n){const d=String(n).split(''),w=d.length*34+16;let s=`<svg viewBox="0 0 ${w} 112"><rect x="2" y="2" width="${w-4}" height="108" rx="8" fill="#a1745a"/><rect x="6" y="39" width="${w-12}" height="4" fill="#4e342e"/>`;
+ d.forEach((x,i)=>{x=+x;const cx=w-24-(d.length-1-i)*34;s+=`<line x1="${cx}" y1="6" x2="${cx}" y2="106" stroke="#4e342e" stroke-width="2"/>`;
+  s+=`<ellipse cx="${cx}" cy="${x>=5?30:14}" rx="12" ry="7" fill="#ffd23f"/>`;
+  for(let k=0;k<4;k++){const on=k<x%5,y=on?52+k*11:98-(3-k)*11;s+=`<ellipse cx="${cx}" cy="${y}" rx="12" ry="5.5" fill="${on?'#ff6b9a':'#ffd23f'}"/>`}});
+ return s+'</svg>'}
+let AC;
+function tone(f,t0,dur,type,vol=.25){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+dur);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+dur)}
+function sound(i,ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const base=200+i*23,types=['square','triangle','sawtooth','sine'],type=types[i%4],pats=[[0,4,7,12],[0,7,4,12],[0,3,7,10,12],[12,7,4,0,7,12]],p=pats[i%4];
+ if(ok)p.forEach((s,k)=>tone(base*Math.pow(2,s/12),k*.13,.2,type));
+ else[0,-3,-6,-10].forEach((s,k)=>tone(base*Math.pow(2,s/12)*.7,k*.18,.3,'sawtooth',.2))}catch(e){}}
+/* أصوات التشجيع (نطق عربي من الجهاز، لكل شخصية نبرة وسرعة مختلفة) */
+const PR=['أحسنت يا بطل!','ممتاز!','رائع جداً!','برافو عليك!','عبقري!','يا سلام! إجابة صحيحة'];
+let MUTE=false;
+function say(txt,i){try{if(MUTE||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ar'));if(v)u.voice=v;u.pitch=.7+(i%10)*.13;u.rate=.85+(i%5)*.07;speechSynthesis.speak(u)}catch(e){}}
+/* أصوات الشخصيات: بكاء وصوت فوز مختلفان لكل شخصية (توليد صوتي بصيغة حنجرة بشرية) */
+function voice(i,kind,dl){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const T=AC.currentTime+(dl||0),b=240+((i*53)%19)*18,vr=5+(i%5)*1.4,f1=700+(i%4)*60,f2=1100+(i%3)*150;
+ const o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),g=AC.createGain(),a=AC.createBiquadFilter(),c=AC.createBiquadFilter();
+ o.type='sawtooth';a.type=c.type='bandpass';a.frequency.value=f1;a.Q.value=5;c.frequency.value=f2;c.Q.value=7;
+ l.frequency.value=vr;lg.gain.value=b*(kind==='cry'?.05:.03);l.connect(lg);lg.connect(o.frequency);
+ o.connect(a);o.connect(c);a.connect(g);c.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0,T);let E;
+ if(kind==='cry'){const n=3+(i%2),d=.38+(i%4)*.03;E=T+n*d;
+  for(let k=0;k<n;k++){const s=T+k*d;o.frequency.setValueAtTime(b*(1.4-k*.06),s);o.frequency.linearRampToValueAtTime(b*(.85-k*.04),s+d);g.gain.linearRampToValueAtTime(1.2,s+.05);g.gain.linearRampToValueAtTime(.4,s+d*.85);g.gain.linearRampToValueAtTime(.03,s+d)}}
+ else{const V=[[[0,1,1.6,.55]],[[0,1.2,1.2,.2],[.26,1.7,2,.45]],[[0,1,1.3,.25],[.3,1.5,1.2,.25],[.6,1.6,2.1,.4]]][i%3],z=V[V.length-1];E=T+z[0]+z[3]+.05;
+  V.forEach(([s,p,q,d])=>{o.frequency.setValueAtTime(b*p,T+s);o.frequency.linearRampToValueAtTime(b*q,T+s+d);a.frequency.setValueAtTime(450,T+s);a.frequency.linearRampToValueAtTime(f1+100,T+s+d*.7);g.gain.setValueAtTime(0,T+s);g.gain.linearRampToValueAtTime(1.2,T+s+.04);g.gain.linearRampToValueAtTime(0,T+s+d)})}
+ o.start(T);l.start(T);o.stop(E);l.stop(E)}catch(e){}}
+/* ===== PixiJS: المشهد + عداد السوربان التفاعلي ===== */
+let G;
+function bead(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();tone(600+Math.random()*250,0,.06,'square',.08)}catch(e){}}
+function makeGame(vm){
+const W=900,H=600,TX={},PI=Math.PI;
+const tex=(i,o)=>{const k=i+(o.m||'')+(o.elder||'');return TX[k]=TX[k]||PIXI.Texture.from('data:image/svg+xml;charset=utf8,'+encodeURIComponent(svg(i,o).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250" ')))};
+const app=new PIXI.Application({width:W,height:H,backgroundAlpha:0,antialias:true,resolution:Math.min(devicePixelRatio||1,2),autoDensity:true});
+app.view.style.cssText='width:100%;height:auto;display:block;border-radius:22px;touch-action:none';
+document.getElementById('pix').appendChild(app.view);
+app.stage.addChild(new PIXI.Graphics().beginFill(0x9fe1ff).drawRect(0,0,W,300).beginFill(0x7ed957).drawRect(0,205,W,95).beginFill(0xffffff,.85).drawEllipse(150,50,60,22).drawEllipse(720,70,70,24).endFill());
+const actor=new PIXI.Sprite(),elder=new PIXI.Sprite(tex(18,{elder:1})),stick=new PIXI.Graphics().beginFill(0x8b5a2b).drawRoundedRect(-6,0,12,120,6).endFill(),fx=new PIXI.Graphics(),stars=[],tears=[];
+const AX=470,AY=195,S=.75;
+actor.anchor.set(.5);elder.anchor.set(.5);elder.position.set(-200,AY);elder.scale.set(S);stick.visible=false;
+app.stage.addChild(elder,stick,actor,fx);
+/* الساحر الشرير وقطه (شخصيات أصلية) + الساعة الرملية */
+let run=false,ce=0,dur=10,prog=0;
+const lg=(c,w,h)=>new PIXI.Graphics().beginFill(c).drawRoundedRect(-w/2,0,w,h,3).endFill();
+const vil=new PIXI.Container(),cat=new PIXI.Container(),legL=lg(0x3a2a1a,10,30),legR=lg(0x3a2a1a,10,30);
+legL.position.set(-12,66);legR.position.set(12,66);
+const vb=new PIXI.Graphics().beginFill(0x5b2a86).drawPolygon([-30,-20,30,-20,40,70,-40,70]).endFill().beginFill(0x9bc27a).drawCircle(0,-40,20).endFill().beginFill(0x7aa35a).drawCircle(-18,-36,7).endFill().beginFill(0x3a1a5c).drawPolygon([-26,-52,26,-52,4,-112]).endFill().beginFill(0x111111).drawCircle(-6,-44,3).drawCircle(8,-44,3).endFill();
+const net=new PIXI.Graphics().lineStyle(5,0x8b5a2b).moveTo(-20,0).lineTo(-80,-45).lineStyle(3,0x333333).drawCircle(-98,-57,24);
+for(let i=-2;i<=2;i++)net.moveTo(-98+i*10,-80).lineTo(-98+i*10,-34).moveTo(-120,-57+i*10).lineTo(-76,-57+i*10);
+vil.addChild(legL,legR,vb,net);
+const cb=new PIXI.Graphics().beginFill(0xff9f43).drawEllipse(0,0,26,13).drawCircle(-28,-6,11).drawPolygon([-35,-14,-33,-26,-26,-15]).drawPolygon([-26,-15,-20,-26,-19,-12]).endFill().beginFill(0x111111).drawCircle(-33,-8,2).endFill().lineStyle(6,0xff9f43).moveTo(24,-2).quadraticCurveTo(46,-6,40,-30);
+cat.addChild(cb);
+const catLegs=[-16,-8,10,18].map(x=>{const l=lg(0xe0832a,6,12);l.position.set(x,9);cat.addChild(l);return l});
+const nc=new PIXI.Graphics().beginFill(0xffffff,.15).lineStyle(2,0x333333,.9).drawEllipse(0,0,70,95).endFill();
+for(let i=-3;i<=3;i++)nc.moveTo(i*20,-88+Math.abs(i)*6).lineTo(i*20,88-Math.abs(i)*6).moveTo(-66+Math.abs(i)*4,i*26).lineTo(66-Math.abs(i)*4,i*26);
+nc.position.set(AX,AY);nc.visible=false;vil.visible=cat.visible=false;
+const hg=new PIXI.Graphics();hg.position.set(830,16);
+app.stage.addChild(cat,vil,nc,hg);
+function drawHG(p){hg.clear().beginFill(0x8b5a2b).drawRoundedRect(-30,0,60,8,3).drawRoundedRect(-30,112,60,8,3).endFill().lineStyle(3,0x6d4c41).beginFill(0xffffff,.4).drawPolygon([-24,8,24,8,3,60,24,112,-24,112,-3,60]).endFill().lineStyle(0);
+ const col=p>.75?0xff5252:0xf4c542,yt=60-(1-p)*52,w=3+21*(60-yt)/52,yb=112-p*52,wb=3+21*(yb-60)/52;
+ if(p<1)hg.beginFill(col).drawPolygon([-w,yt,w,yt,3,60,-3,60]).endFill();
+ if(p>0)hg.beginFill(col).drawPolygon([-wb,yb,wb,yb,24,112,-24,112]).endFill();
+ if(run)hg.beginFill(col).drawRect(-1,58,2,yb-58).endFill()}
+for(let k=0;k<6;k++){const s=new PIXI.Text(['⭐','🎉','✨'][k%3],{fontSize:34});s.anchor.set(.5);s.visible=false;stars.push(s);app.stage.addChild(s)}
+const ST=[p=>[0,-60*Math.sin(PI*p),2*PI*p,1,1],p=>[0,-90*Math.abs(Math.sin(2*PI*p)),0,1,1+.3*Math.cos(4*PI*p)],p=>[140*Math.sin(PI*p),0,4*PI*p,1,1],p=>[0,0,.45*Math.sin(25*p),1,1],p=>[0,-50*Math.sin(PI*p),0,Math.cos(2*PI*p),1],p=>[0,0,.35*Math.sin(2*PI*p),1+.5*Math.sin(PI*p),1+.5*Math.sin(PI*p)],p=>[120*Math.sin(2*PI*p),0,-4*PI*Math.sin(2*PI*p),1,1],p=>[0,-30*Math.sin(PI*p),PI*Math.sin(PI*p),1,1]];
+let mode='',t=0,cur=0,sp=0;
+/* عداد السوربان: 3 أعمدة (مئات، عشرات، آحاد) */
+const sor=new PIXI.Container();app.stage.addChild(sor);
+sor.addChild(new PIXI.Graphics().beginFill(0xa1745a).lineStyle(6,0x6d4c41).drawRoundedRect(190,296,520,294,18).endFill().lineStyle(0).beginFill(0x4e342e).drawRect(206,376,488,8).endFill());
+const cols=[0,1,2,3].map(c=>({x:277.5+c*115,top:0,bot:0,b:[]}));
+cols.forEach(C=>sor.addChild(new PIXI.Graphics().beginFill(0x4e342e).drawRect(C.x-3,306,6,274).endFill()));
+const targ=(C,k)=>k<0?(C.top?357:322):(k<C.bot?402+k*34:568-(3-k)*34);
+function upd(snap){cols.forEach(C=>C.b.forEach((g,i)=>{const k=i-1;g.ty=targ(C,k);if(snap)g.y=g.ty;g.tint=(k<0?C.top:k<C.bot)?0xff6b9a:0xffd23f}));const d=cols.map(C=>C.top*5+C.bot);vm.abValue=d[0]*1000+d[1]*100+d[2]*10+d[3]}
+function act(C,k,dy){const f=Math.abs(dy)>10;if(k<0)C.top=f?(dy>0?1:0):1-C.top;else C.bot=f?(dy<0?k+1:k):(k<C.bot?k:k+1);bead();upd()}
+/* إصلاح: إنهاء اللمس يُعالج مرة واحدة من المسرح، لا من كل خرزة */
+let drag=null,lock=false;
+app.stage.eventMode='static';app.stage.hitArea=app.screen;
+const fin=e=>{if(!drag)return;const d=drag;drag=null;if(!lock)act(d.C,d.k,e.global.y-d.y)};
+app.stage.on('pointerup',fin).on('pointerupoutside',fin);
+window.addEventListener('pointerup',()=>setTimeout(()=>{drag=null},0));
+cols.forEach(C=>{for(let k=-1;k<4;k++){const g=new PIXI.Graphics().beginFill(0xffffff).drawEllipse(0,0,42,16).endFill();g.addChild(new PIXI.Graphics().beginFill(0xffffff,.55).drawEllipse(-11,-6,15,4).endFill());g.x=C.x;g.eventMode='static';g.cursor='pointer';g.hitArea=new PIXI.Ellipse(0,0,46,16);g.on('pointerdown',e=>{drag={C,k,y:e.global.y}});sor.addChild(g);C.b.push(g)}});
+upd(true);
+app.ticker.add(()=>{const dt=app.ticker.deltaMS/1000;
+ if(mode==='ok'){t+=dt;const p=Math.min(t/1.8,1),[x,y,r,sx,sy]=ST[cur%8](p);actor.position.set(AX+x,AY+y);actor.rotation=r;actor.scale.set(S*sx,S*sy);stars.forEach((s,k)=>{s.visible=p<1;const a=k*1.05,d=p*170;s.position.set(AX+Math.cos(a)*d,AY-30+Math.sin(a)*d*.6-p*40);s.alpha=1-p;s.scale.set(.5+p)})}
+ else if(mode==='bad'){t+=dt;const c=Math.cos(t*7),e=Math.min(1,t/.5),ex=-150+450*(1-(1-e)*(1-e));elder.x=t>2?Math.max(-150,ex-(t-2)*900):ex;stick.visible=t>.4&&t<2.1;stick.position.set(elder.x+75,AY+10);stick.rotation=t>.5?.8+1.5*c:.9;const hit=t>.5&&t<2?Math.pow(Math.max(0,-c),6):0;actor.rotation=0;actor.position.set(AX,AY);actor.scale.set(S*(1+.2*hit),S*(1-.35*hit));if(t>.5&&t<2&&(sp-=dt)<=0){sp=.06;[-1,1].forEach(d=>tears.push({x:AX+d*14,y:AY-18,vx:d*(80+Math.random()*120),vy:-60-Math.random()*100,l:1}))}}
+ else if(mode==='caught'){t+=dt;actor.position.set(AX+Math.sin(t*40)*6,AY);actor.rotation=Math.sin(t*30)*.08;actor.scale.set(S);if(t>.3&&(sp-=dt)<=0){sp=.06;[-1,1].forEach(d=>tears.push({x:AX+d*14,y:AY-18,vx:d*(80+Math.random()*120),vy:-60-Math.random()*100,l:1}))}}
+ else{actor.position.set(AX,AY+4*Math.sin(performance.now()/300));actor.rotation=0;actor.scale.set(S)}
+ if(run){ce+=dt;prog=Math.min(ce/dur,1);const l=Math.max(Math.ceil(dur-ce),0);if(l!==vm.left)vm.left=l;if(ce>=dur){run=false;vm.answer(-1)}}
+ const cg=mode==='caught';vil.visible=cat.visible=run||cg;nc.visible=cg&&t>.25;
+ if(vil.visible){const w=cg?t:ce,sw=cg?0:Math.sin(w*14),sc=.27+.63*prog,s2=.3+.7*prog,fy=215+prog*73;vil.scale.set(sc);cat.scale.set(s2);vil.x=880-prog*(880-(AX+150));vil.y=fy-96*sc-Math.abs(sw)*10*sc;legL.rotation=sw*.8;legR.rotation=-sw*.8;cat.x=vil.x+140*s2;cat.y=fy-21*s2-(cg?0:Math.abs(Math.sin(w*18))*8*s2);catLegs.forEach((l,k)=>l.rotation=cg?0:Math.sin(w*18+k*1.6)*.9)}
+ drawHG(prog);
+ tears.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=450*dt;q.l-=dt});for(let k=tears.length;k--;)if(tears[k].l<=0)tears.splice(k,1);
+ fx.clear();tears.forEach(q=>fx.beginFill(0x4cc3ff,Math.max(0,q.l)).drawCircle(q.x,q.y,5).endFill());
+ cols.forEach(C=>C.b.forEach(g=>g.y+=(g.ty-g.y)*Math.min(1,dt*16)))});
+return{show(n){const s=String(n).padStart(4,'0');cols.forEach((C,c)=>{const d=+s[c];C.top=d>=5?1:0;C.bot=d%5});upd();bead()},lock(v){lock=v},layout(show){sor.visible=show;app.renderer.resize(W,show?H:300)},
+ start(d){dur=d;ce=0;prog=0;run=true},stop(){run=false},clear(){cols.forEach(C=>{C.top=0;C.bot=0});upd()},
+ reset(i){if(i!=null)cur=i;mode='';t=0;run=false;prog=0;elder.x=-200;stick.visible=false;stars.forEach(s=>s.visible=false);actor.texture=tex(cur,{});cols.forEach(C=>{C.top=0;C.bot=0});upd()},
+ play(ok,i,late){cur=i;mode=late?'caught':ok?'ok':'bad';t=0;sp=0;actor.texture=tex(i,{m:ok?'ok':'bad'})}}}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+Vue.createApp({
+data(){return{screen:'home',level:'easy',abacus:true,abValue:0,practice:false,demo:false,mute:false,np:1,names:['اللاعب 1','اللاعب 2','اللاعب 3','اللاعب 4'],t:1,scores:[0],cur:0,n:0,total:10,q:{a:1,b:1,ans:1,choices:[]},pool:[],fb:'',msg:'',inp:'',left:12,hint:false,timer:null,CH,tables:Array.from({length:19},(_,i)=>i+1)}},
+mounted(){G=makeGame(this);G.layout(this.abacus);G.reset(0)},watch:{mute(v){MUTE=v;if(v&&window.speechSynthesis)speechSynthesis.cancel()},abacus(v){G.layout(v)}},computed:{lvName(){return{easy:'مبتدئ',mid:'متوسط',pro:'محترف'}[this.level]}},
+methods:{svg,soroban,clearAb(){G.clear()},leave(){clearInterval(this.timer);clearTimeout(this.dt);clearTimeout(this.nt);this.demo=false;G.lock(false);G.stop();this.screen='home'},
+ start(t){clearTimeout(this.nt);say('هيّا نحفظ جدول '+t,t-1);this.t=t;this.scores=Array(this.np).fill(0);this.n=0;this.total=10*this.np;const mx={easy:10,mid:12,pro:19}[this.level];let p=[];while(p.length<this.total)p=p.concat(shuffle(Array.from({length:mx},(_,i)=>i+1)));this.pool=p;this.screen='game';this.next()},
+ next(){const a=this.t,b=this.pool[this.n],ans=a*b;this.cur=this.n%this.np;this.fb='';G.reset(this.t-1);this.msg='';this.inp='';this.hint=false;
+  const s=new Set([ans]);[a,-a,1,-1,10,-10,2*a].forEach(d=>{if(ans+d>0&&s.size<(this.level==='easy'?3:4)&&Math.random()>.3)s.add(ans+d)});let g=1;while(s.size<(this.level==='easy'?3:4)){s.add(ans+g*a);g++}
+  this.q={a,b,ans,choices:shuffle([...s])};
+  this.go()},go(){clearInterval(this.timer);clearTimeout(this.dt);G.stop();G.lock(false);if(this.practice&&this.abacus){this.demo=true;G.lock(true);G.show(this.q.ans);this.dt=setTimeout(()=>{this.demo=false;G.lock(false);G.reset();this.tick()},4200)}else{this.demo=false;this.tick()}},tick(){this.left=({easy:20,mid:14,pro:10})[this.level];G.start(this.left)},replay(){if(this.fb||this.demo)return;clearInterval(this.timer);this.go()},
+ answer(v){if(this.fb||this.demo)return;clearInterval(this.timer);G.stop();const ok=v===this.q.ans;this.fb=ok?'ok':'bad';
+  if(ok){this.scores[this.cur]+={easy:1,mid:2,pro:3}[this.level];this.msg=['أحسنت يا بطل! 🎉','رائع جداً! 🌟','عبقري! 💪','ممتاز! 👏'][this.n%4]}
+  else this.msg=`آه! الجواب الصحيح ${this.q.ans} 😢`;
+  voice(this.t-1,ok?'win':'cry',ok?0:(v===-1?.3:.55));G.play(ok,this.t-1,v===-1);setTimeout(()=>say(ok?PR[this.n%PR.length]:'لا بأس، الجواب الصحيح '+this.q.ans,this.t-1),ok?900:1700);
+  this.nt=setTimeout(()=>{this.n++;if(this.n>=this.total){this.screen='end';sound(this.t-1,true);say('مبروك! لقد أنهيت اللعبة',this.t-1)}else this.next()},2200)}}
+}).mount('#app');
+</script>
+</body>
+</html>
